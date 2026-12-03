@@ -82,6 +82,13 @@ article{max-width:780px}
 @media(max-width:760px){.ages{grid-template-columns:1fr}.age-card{min-height:0}.age-card .lab{font-size:42px}.age-card .fan img{width:70px}.age-card .fan img:nth-child(2){width:78px}}
 .intro{padding:26px 0 0}.intro h1{margin:0 0 6px}
 body.home .agebar{display:none}
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.chooser.one{grid-template-columns:1fr;max-width:380px}
+.choice{border:2px solid var(--oak);border-radius:16px;padding:16px 18px;background:#fff}.choice.pdf{border:2px solid var(--line)}
+.choice h3{margin:8px 0 0;font-size:20px}.choice .price{font-size:24px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.choice ul{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--mut)}.choice .btn{display:block;text-align:center}
+.choice .tag{display:inline-block;background:var(--oak2);color:var(--oak);font-weight:700;font-size:13px;padding:3px 10px;border-radius:10px}.choice.pdf .tag{background:var(--butter);color:#7a5a00}
+.btn.pdfbtn{background:var(--oak)}.btn.pdfbtn:hover{background:#245437}.choose-h{margin-top:18px}
+@media(max-width:640px){.chooser{grid-template-columns:1fr}}
 .buybar{display:none}
 @media(max-width:760px){.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center;box-shadow:0 -8px 20px #1f2a441a}
  .buybar img{width:40px;height:53px;border-radius:6px;object-fit:cover}.buybar span{flex:1;font-weight:700;font-size:14px;line-height:1.25}.buybar .btn{padding:11px 16px;font-size:16px}
