@@ -87,6 +87,7 @@ body.home .agebar{display:none}
 .choice h3{margin:8px 0 0;font-size:20px}.choice .price{font-size:24px;font-weight:700;margin:0 0 6px;color:var(--ink)}
 .choice ul{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--mut)}.choice .btn{display:block;text-align:center}
 .choice .tag{display:inline-block;background:var(--oak2);color:var(--oak);font-weight:700;font-size:13px;padding:3px 10px;border-radius:10px}.choice.pdf .tag{background:var(--butter);color:#7a5a00}
+.diff{margin:10px 0 6px;border:2px solid var(--line);border-radius:14px;padding:10px 14px}.diff summary{font-weight:700;cursor:pointer}.diff table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.diff th,.diff td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}.diff th{color:var(--oak)}.diff td:first-child{font-weight:700;color:var(--mut);width:30%}
 .btn.pdfbtn{background:var(--oak)}.btn.pdfbtn:hover{background:#245437}.choose-h{margin-top:18px}
 @media(max-width:640px){.chooser{grid-template-columns:1fr}}
 .buybar{display:none}
