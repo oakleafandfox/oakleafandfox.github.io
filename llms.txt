@@ -2,81 +2,81 @@
 
 > Oakleaf & Fox makes simple, screen-free activity books for kids ages 1-8: tracing, pencil control, ABC and number writing, coloring and scissor skills, with big pictures for little hands.
 
-- [Follow the Trail: Pencil Control Tracing Book for Toddlers](SITEURL/books/follow-the-trail.html): ages 2-3, 104 pages. 50 big trace and color trails for pre-writing practice.
-- [Baby Animals Coloring and Tracing Book for Toddlers](SITEURL/books/baby-animals.html): ages 2-5, 102 pages. 50 cute animals, one big picture per page, with the name to trace.
-- [Dinosaur Coloring Book for Toddlers](SITEURL/books/dinosaur-coloring.html): ages 1-5, 106 pages. 51 big dinosaurs to color, with first words to trace.
-- [Pencil Control Workbook for Kids Ages 3-5](SITEURL/books/pencil-control.html): ages 3-5, 108 pages. 50 trace and color activities in 10 levels: lines, waves, zigzags, loops and shapes.
-- [ABC Tracing Workbook for Kids Ages 3-5](SITEURL/books/abc-tracing.html): ages 3-5, 86 pages. Learn to write the alphabet with stroke order: capital and small letters A to Z.
-- [Number Tracing Workbook for Kids Ages 3-5](SITEURL/books/number-tracing.html): ages 3-5, 63 pages. Learn to write numbers 0 to 20 with stroke order: trace, count and color.
-- [Scissor Skills Activity Book for Kids Ages 3-5](SITEURL/books/scissor-skills.html): ages 3-5, 85 pages. 40 cutting practice pages in 8 levels: lines, zigzags, waves, shapes and pictures.
-- [Preschool Workbook Ages 3-5](SITEURL/books/preschool-workbook.html): ages 3-5, 200 pages. 180 Pre-K activities: tracing, ABC letters, numbers 1-20, shapes, mazes, dot to dot and scissor skills.
-- [Sight Words Workbook for Kids Ages 4-6](SITEURL/books/sight-words.html): ages 4-6, 106 pages. Learn to read and write 92 Dolch sight words: trace, write, find and read in sentences.
-- [My First Coloring Book for 1 Year Old](SITEURL/books/first-coloring.html): ages 1-3, 106 pages. 100 big, simple pictures with thick lines and a first word under each, one per page.
-- [Preschool Math Workbook for Kids Ages 3-4](SITEURL/books/math-3-4.html): ages 3-4, 109 pages. 100 math activities: count, compare, shapes, patterns and first adding with cute animals.
-- [Preschool Math Workbook for Kids Ages 4-5](SITEURL/books/math-4-5.html): ages 4-5, 109 pages. 100 math activities: count to 20, number line, compare with > < =, add and take away to 10.
-- [Dot to Dot Puzzles for Kids Ages 4-7](SITEURL/books/dot-to-dot.html): ages 4-7, 64 pages. 54 connect the dots puzzles from easy to hard, one big puzzle per page.
-- [Feelings Coloring Book for Kids Ages 3-6](SITEURL/books/feelings.html): ages 3-6, 63 pages. 47 big feelings to color, name and talk about, plus a feelings chart, 12 feelings cards and 8 activities.
-- [Christmas Activity Book for Kids Ages 3-5](SITEURL/books/christmas-activity-book.html): ages 3-5, 113 pages. 55 big and easy Christmas activities: color, trace, count, mazes, dot to dot and more.
-- [Cut and Paste Activity Book for Kids Ages 3-5](SITEURL/books/cut-and-paste.html): ages 3-5, 165 pages. 80 cut and paste activities: color, cut and glue to build pictures, match shapes, finish patterns, count and match letters.
-- [Shapes and Colors Activity Book for Toddlers Ages 2-4](SITEURL/books/shapes-colors.html): ages 2-4, 242 pages. 118 activities, one per page: trace 10 shapes, learn 8 colors, find, match, color by shape and finish the shape.
-- [Word Search for Kids Ages 6-8](SITEURL/books/word-search.html): ages 6-8, 222 pages. 100 big print word search puzzles in 3 levels, with sight words, word families and fun themes, plus an answer key.
-- [Big ABC Workbook for Kids Ages 3-5](SITEURL/books/big-abc.html): ages 3-5, 280 pages. 137 letter activities, 5 for every letter A to Z: trace capital and small letters with stroke order, beginning sounds, letter mazes and first words.
-- [Kindergarten Workbook Ages 5-6](SITEURL/books/kindergarten.html): ages 5-6, 236 pages. 115 kindergarten activities in one book: phonics and CVC words, sight words, math 0-20, handwriting, telling time, mazes and cut and paste.
-- [Toddler Activity Book Ages 2-3](SITEURL/books/toddler-activity.html): ages 2-3, 208 pages. 100 big, simple activities for 2 year olds: coloring, tracing lines, dot markers, matching, colors, shapes, counting 1 to 5 and easy mazes.
-- [Novels for ages 9-12 by Neema Rida](SITEURL/novels/index.html): Highmere, The Greyquarry Chronicles, Carvenhold.
-- [Free printable tracing and coloring pages](SITEURL/free-printables.html)
-- [Nuna Kids: nursery rhymes for toddlers with free printables](SITEURL/nuna-kids/): 13 songs with videos, lyrics and a free page to print for each.
-- [ABC Song](SITEURL/nuna-kids/abc-song.html)
-- [Color Song with Sharks](SITEURL/nuna-kids/color-sharks.html)
-- [Crayon Colors Song](SITEURL/nuna-kids/crayon-colors-song.html)
-- [Five Little Monkeys](SITEURL/nuna-kids/five-little-monkeys.html)
-- [Healthy Food Song](SITEURL/nuna-kids/healthy-food-song.html)
-- [Hickory Dickory Dock](SITEURL/nuna-kids/hickory-dickory-dock.html)
-- [Itsy Bitsy Spider](SITEURL/nuna-kids/itsy-bitsy-spider.html)
-- [Mary Had a Little Lamb](SITEURL/nuna-kids/mary-had-a-little-lamb.html)
-- [Old MacDonald Had a Farm](SITEURL/nuna-kids/old-macdonald-had-a-farm.html)
-- [Row, Row, Row Your Boat](SITEURL/nuna-kids/row-row-row-your-boat.html)
-- [Shark Counting Song 1 to 5](SITEURL/nuna-kids/shark-counting-song.html)
-- [Twinkle Twinkle Little Star](SITEURL/nuna-kids/twinkle-twinkle-little-star.html)
-- [The Wheels on the Bus](SITEURL/nuna-kids/wheels-on-the-bus.html)
-- [Free learning games for toddlers and preschoolers](SITEURL/nuna-kids/games/): 10 free browser games, no sign-up.
-- [Color games for toddlers](SITEURL/nuna-kids/games/color-games-for-toddlers.html)
-- [Counting games for preschoolers](SITEURL/nuna-kids/games/counting-games-for-preschoolers.html)
-- [Online coloring for toddlers](SITEURL/nuna-kids/games/online-coloring-for-toddlers.html)
-- [Alphabet games for preschoolers](SITEURL/nuna-kids/games/alphabet-games-for-preschoolers.html)
-- [Letter matching game](SITEURL/nuna-kids/games/letter-matching-game.html)
-- [Letter tracing game](SITEURL/nuna-kids/games/letter-tracing-game.html)
-- [Shape matching game](SITEURL/nuna-kids/games/shape-matching-game.html)
-- [Memory game for kids](SITEURL/nuna-kids/games/memory-game-for-kids.html)
-- [Shadow matching game](SITEURL/nuna-kids/games/shadow-matching-game.html)
-- [Pattern games](SITEURL/nuna-kids/games/pattern-games.html)
-- [Nursery rhyme activities for toddlers](SITEURL/nuna-kids/activities.html): 17 short games by age and time.
-- [Printable nursery rhyme puppets](SITEURL/nuna-kids/puppets.html)
-- [Printable routine charts for toddlers](SITEURL/nuna-kids/routine-charts.html): bedtime, morning, tooth brushing.
-- [Free tracing worksheets](SITEURL/tracing-worksheets.html)
-- [Number tracing worksheets 1-10](SITEURL/number-tracing-worksheets-1-10.html)
-- [Free coloring pages for kids and toddlers](SITEURL/coloring-pages-for-kids.html)
-- [Free preschool math worksheets](SITEURL/preschool-math-worksheets.html)
-- [Tracing worksheets for 2 year olds](SITEURL/tracing-worksheets-for-2-year-olds.html)
-- [Pre-writing lines before letters](SITEURL/pre-writing-lines-before-letters.html)
-- [How to teach a child to hold a pencil](SITEURL/how-to-teach-a-child-to-hold-a-pencil.html)
-- [When can a toddler start coloring?](SITEURL/when-can-a-toddler-start-coloring.html)
-- [What should a 3 year old be able to write?](SITEURL/what-should-a-3-year-old-be-able-to-write.html)
-- [At what age should a child know the alphabet?](SITEURL/at-what-age-should-a-child-know-the-alphabet.html)
-- [How to teach sight words to preschoolers and kindergarten](SITEURL/how-to-teach-sight-words-to-preschoolers.html)
-- [Christmas activities for toddlers at home (ages 1-3)](SITEURL/christmas-activities-for-toddlers-at-home.html)
-- [What should a 4 year old know academically?](SITEURL/what-should-a-4-year-old-know-academically.html)
-- [When do kids start tracing letters?](SITEURL/when-do-kids-start-tracing-letters.html)
-- [How to choose the best workbook for a 4 year old](SITEURL/best-workbook-for-4-year-old.html)
-- [Screen-free activities for toddlers at home (ages 1-3)](SITEURL/screen-free-activities-for-toddlers-at-home.html)
-- [Best Christmas gifts for 2 year olds (a teacher's ideas)](SITEURL/best-christmas-gifts-for-2-year-olds.html)
-- [What should a 3 year old know academically?](SITEURL/what-should-a-3-year-old-know-academically.html)
-- [Kindergarten readiness checklist: what should a 5 year old know?](SITEURL/kindergarten-readiness-checklist.html)
-- [Scissor skills by age: what should a 4 year old be able to cut?](SITEURL/scissor-skills-by-age.html)
-- [When should a child count to 10?](SITEURL/when-should-a-child-count-to-10.html)
-- [Learning activities for 2 year olds at home: 25 easy ideas](SITEURL/learning-activities-for-2-year-olds-at-home.html)
-- [Fine motor activities for toddlers and preschoolers (ages 1-5)](SITEURL/fine-motor-activities-for-toddlers.html)
-- [Dot to dot for kids: what age to start?](SITEURL/dot-to-dot-for-kids.html)
-- [Mazes for kids: at what age can kids do mazes?](SITEURL/mazes-for-kids.html)
-- [Which tracing book for which age?](SITEURL/tracing-books-by-age.html)
-- [Parent FAQ](SITEURL/faq.html)
+- [Follow the Trail: Pencil Control Tracing Book for Toddlers](https://oakleafandfox.com/books/follow-the-trail.html): ages 2-3, 104 pages. 50 big trace and color trails for pre-writing practice.
+- [Baby Animals Coloring and Tracing Book for Toddlers](https://oakleafandfox.com/books/baby-animals.html): ages 2-5, 102 pages. 50 cute animals, one big picture per page, with the name to trace.
+- [Dinosaur Coloring Book for Toddlers](https://oakleafandfox.com/books/dinosaur-coloring.html): ages 1-5, 106 pages. 51 big dinosaurs to color, with first words to trace.
+- [Pencil Control Workbook for Kids Ages 3-5](https://oakleafandfox.com/books/pencil-control.html): ages 3-5, 108 pages. 50 trace and color activities in 10 levels: lines, waves, zigzags, loops and shapes.
+- [ABC Tracing Workbook for Kids Ages 3-5](https://oakleafandfox.com/books/abc-tracing.html): ages 3-5, 86 pages. Learn to write the alphabet with stroke order: capital and small letters A to Z.
+- [Number Tracing Workbook for Kids Ages 3-5](https://oakleafandfox.com/books/number-tracing.html): ages 3-5, 63 pages. Learn to write numbers 0 to 20 with stroke order: trace, count and color.
+- [Scissor Skills Activity Book for Kids Ages 3-5](https://oakleafandfox.com/books/scissor-skills.html): ages 3-5, 85 pages. 40 cutting practice pages in 8 levels: lines, zigzags, waves, shapes and pictures.
+- [Preschool Workbook Ages 3-5](https://oakleafandfox.com/books/preschool-workbook.html): ages 3-5, 200 pages. 180 Pre-K activities: tracing, ABC letters, numbers 1-20, shapes, mazes, dot to dot and scissor skills.
+- [Sight Words Workbook for Kids Ages 4-6](https://oakleafandfox.com/books/sight-words.html): ages 4-6, 106 pages. Learn to read and write 92 Dolch sight words: trace, write, find and read in sentences.
+- [My First Coloring Book for 1 Year Old](https://oakleafandfox.com/books/first-coloring.html): ages 1-3, 106 pages. 100 big, simple pictures with thick lines and a first word under each, one per page.
+- [Preschool Math Workbook for Kids Ages 3-4](https://oakleafandfox.com/books/math-3-4.html): ages 3-4, 109 pages. 100 math activities: count, compare, shapes, patterns and first adding with cute animals.
+- [Preschool Math Workbook for Kids Ages 4-5](https://oakleafandfox.com/books/math-4-5.html): ages 4-5, 109 pages. 100 math activities: count to 20, number line, compare with > < =, add and take away to 10.
+- [Dot to Dot Puzzles for Kids Ages 4-7](https://oakleafandfox.com/books/dot-to-dot.html): ages 4-7, 64 pages. 54 connect the dots puzzles from easy to hard, one big puzzle per page.
+- [Feelings Coloring Book for Kids Ages 3-6](https://oakleafandfox.com/books/feelings.html): ages 3-6, 63 pages. 47 big feelings to color, name and talk about, plus a feelings chart, 12 feelings cards and 8 activities.
+- [Christmas Activity Book for Kids Ages 3-5](https://oakleafandfox.com/books/christmas-activity-book.html): ages 3-5, 113 pages. 55 big and easy Christmas activities: color, trace, count, mazes, dot to dot and more.
+- [Cut and Paste Activity Book for Kids Ages 3-5](https://oakleafandfox.com/books/cut-and-paste.html): ages 3-5, 165 pages. 80 cut and paste activities: color, cut and glue to build pictures, match shapes, finish patterns, count and match letters.
+- [Shapes and Colors Activity Book for Toddlers Ages 2-4](https://oakleafandfox.com/books/shapes-colors.html): ages 2-4, 242 pages. 118 activities, one per page: trace 10 shapes, learn 8 colors, find, match, color by shape and finish the shape.
+- [Word Search for Kids Ages 6-8](https://oakleafandfox.com/books/word-search.html): ages 6-8, 222 pages. 100 big print word search puzzles in 3 levels, with sight words, word families and fun themes, plus an answer key.
+- [Big ABC Workbook for Kids Ages 3-5](https://oakleafandfox.com/books/big-abc.html): ages 3-5, 280 pages. 137 letter activities, 5 for every letter A to Z: trace capital and small letters with stroke order, beginning sounds, letter mazes and first words.
+- [Kindergarten Workbook Ages 5-6](https://oakleafandfox.com/books/kindergarten.html): ages 5-6, 236 pages. 115 kindergarten activities in one book: phonics and CVC words, sight words, math 0-20, handwriting, telling time, mazes and cut and paste.
+- [Toddler Activity Book Ages 2-3](https://oakleafandfox.com/books/toddler-activity.html): ages 2-3, 208 pages. 100 big, simple activities for 2 year olds: coloring, tracing lines, dot markers, matching, colors, shapes, counting 1 to 5 and easy mazes.
+- [Novels for ages 9-12 by Neema Rida](https://oakleafandfox.com/novels/index.html): Highmere, The Greyquarry Chronicles, Carvenhold.
+- [Free printable tracing and coloring pages](https://oakleafandfox.com/free-printables.html)
+- [Nuna Kids: nursery rhymes for toddlers with free printables](https://oakleafandfox.com/nuna-kids/): 13 songs with videos, lyrics and a free page to print for each.
+- [ABC Song](https://oakleafandfox.com/nuna-kids/abc-song.html)
+- [Color Song with Sharks](https://oakleafandfox.com/nuna-kids/color-sharks.html)
+- [Crayon Colors Song](https://oakleafandfox.com/nuna-kids/crayon-colors-song.html)
+- [Five Little Monkeys](https://oakleafandfox.com/nuna-kids/five-little-monkeys.html)
+- [Healthy Food Song](https://oakleafandfox.com/nuna-kids/healthy-food-song.html)
+- [Hickory Dickory Dock](https://oakleafandfox.com/nuna-kids/hickory-dickory-dock.html)
+- [Itsy Bitsy Spider](https://oakleafandfox.com/nuna-kids/itsy-bitsy-spider.html)
+- [Mary Had a Little Lamb](https://oakleafandfox.com/nuna-kids/mary-had-a-little-lamb.html)
+- [Old MacDonald Had a Farm](https://oakleafandfox.com/nuna-kids/old-macdonald-had-a-farm.html)
+- [Row, Row, Row Your Boat](https://oakleafandfox.com/nuna-kids/row-row-row-your-boat.html)
+- [Shark Counting Song 1 to 5](https://oakleafandfox.com/nuna-kids/shark-counting-song.html)
+- [Twinkle Twinkle Little Star](https://oakleafandfox.com/nuna-kids/twinkle-twinkle-little-star.html)
+- [The Wheels on the Bus](https://oakleafandfox.com/nuna-kids/wheels-on-the-bus.html)
+- [Free learning games for toddlers and preschoolers](https://oakleafandfox.com/nuna-kids/games/): 10 free browser games, no sign-up.
+- [Color games for toddlers](https://oakleafandfox.com/nuna-kids/games/color-games-for-toddlers.html)
+- [Counting games for preschoolers](https://oakleafandfox.com/nuna-kids/games/counting-games-for-preschoolers.html)
+- [Online coloring for toddlers](https://oakleafandfox.com/nuna-kids/games/online-coloring-for-toddlers.html)
+- [Alphabet games for preschoolers](https://oakleafandfox.com/nuna-kids/games/alphabet-games-for-preschoolers.html)
+- [Letter matching game](https://oakleafandfox.com/nuna-kids/games/letter-matching-game.html)
+- [Letter tracing game](https://oakleafandfox.com/nuna-kids/games/letter-tracing-game.html)
+- [Shape matching game](https://oakleafandfox.com/nuna-kids/games/shape-matching-game.html)
+- [Memory game for kids](https://oakleafandfox.com/nuna-kids/games/memory-game-for-kids.html)
+- [Shadow matching game](https://oakleafandfox.com/nuna-kids/games/shadow-matching-game.html)
+- [Pattern games](https://oakleafandfox.com/nuna-kids/games/pattern-games.html)
+- [Nursery rhyme activities for toddlers](https://oakleafandfox.com/nuna-kids/activities.html): 17 short games by age and time.
+- [Printable nursery rhyme puppets](https://oakleafandfox.com/nuna-kids/puppets.html)
+- [Printable routine charts for toddlers](https://oakleafandfox.com/nuna-kids/routine-charts.html): bedtime, morning, tooth brushing.
+- [Free tracing worksheets](https://oakleafandfox.com/tracing-worksheets.html)
+- [Number tracing worksheets 1-10](https://oakleafandfox.com/number-tracing-worksheets-1-10.html)
+- [Free coloring pages for kids and toddlers](https://oakleafandfox.com/coloring-pages-for-kids.html)
+- [Free preschool math worksheets](https://oakleafandfox.com/preschool-math-worksheets.html)
+- [Tracing worksheets for 2 year olds](https://oakleafandfox.com/tracing-worksheets-for-2-year-olds.html)
+- [Pre-writing lines before letters](https://oakleafandfox.com/pre-writing-lines-before-letters.html)
+- [How to teach a child to hold a pencil](https://oakleafandfox.com/how-to-teach-a-child-to-hold-a-pencil.html)
+- [When can a toddler start coloring?](https://oakleafandfox.com/when-can-a-toddler-start-coloring.html)
+- [What should a 3 year old be able to write?](https://oakleafandfox.com/what-should-a-3-year-old-be-able-to-write.html)
+- [At what age should a child know the alphabet?](https://oakleafandfox.com/at-what-age-should-a-child-know-the-alphabet.html)
+- [How to teach sight words to preschoolers and kindergarten](https://oakleafandfox.com/how-to-teach-sight-words-to-preschoolers.html)
+- [Christmas activities for toddlers at home (ages 1-3)](https://oakleafandfox.com/christmas-activities-for-toddlers-at-home.html)
+- [What should a 4 year old know academically?](https://oakleafandfox.com/what-should-a-4-year-old-know-academically.html)
+- [When do kids start tracing letters?](https://oakleafandfox.com/when-do-kids-start-tracing-letters.html)
+- [How to choose the best workbook for a 4 year old](https://oakleafandfox.com/best-workbook-for-4-year-old.html)
+- [Screen-free activities for toddlers at home (ages 1-3)](https://oakleafandfox.com/screen-free-activities-for-toddlers-at-home.html)
+- [Best Christmas gifts for 2 year olds (a teacher's ideas)](https://oakleafandfox.com/best-christmas-gifts-for-2-year-olds.html)
+- [What should a 3 year old know academically?](https://oakleafandfox.com/what-should-a-3-year-old-know-academically.html)
+- [Kindergarten readiness checklist: what should a 5 year old know?](https://oakleafandfox.com/kindergarten-readiness-checklist.html)
+- [Scissor skills by age: what should a 4 year old be able to cut?](https://oakleafandfox.com/scissor-skills-by-age.html)
+- [When should a child count to 10?](https://oakleafandfox.com/when-should-a-child-count-to-10.html)
+- [Learning activities for 2 year olds at home: 25 easy ideas](https://oakleafandfox.com/learning-activities-for-2-year-olds-at-home.html)
+- [Fine motor activities for toddlers and preschoolers (ages 1-5)](https://oakleafandfox.com/fine-motor-activities-for-toddlers.html)
+- [Dot to dot for kids: what age to start?](https://oakleafandfox.com/dot-to-dot-for-kids.html)
+- [Mazes for kids: at what age can kids do mazes?](https://oakleafandfox.com/mazes-for-kids.html)
+- [Which tracing book for which age?](https://oakleafandfox.com/tracing-books-by-age.html)
+- [Parent FAQ](https://oakleafandfox.com/faq.html)
