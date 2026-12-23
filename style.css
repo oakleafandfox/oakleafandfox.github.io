@@ -1,6 +1,6 @@
 
 :root{--ink:#1f2a44;--oak:#2f6b45;--oak2:#e7f1ea;--fox:#bd5606;--fox2:#984404;--sky:#7fb3e6;--butter:#fff4cc;--paper:#ffffff;--mut:#55627a;--line:#dfe6ee}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:auto}
 body{margin:0;font-family:'Atkinson Hyperlegible',-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
 h1,h2,h3,.brand,.btn,.tile b{font-family:'Fredoka','Atkinson Hyperlegible',sans-serif}
 img{max-width:100%;height:auto;display:block}a{color:#1c5d99}a:hover{color:var(--fox2)}
@@ -111,7 +111,7 @@ footer{background:var(--oak);color:#e7f1ea;margin-top:60px;padding:34px 0 22px;f
 /* 23 Dec 2026: Nuna Kids button in the header of every page */
 a.nuna{display:inline-flex;align-items:center;gap:8px;background:#cbe7fb;color:#3a2560!important;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:4px 14px 4px 5px;white-space:nowrap}a.nuna:hover{background:#a9d6f6}a.nuna img{border-radius:50%;border:2px solid #fff;flex:none}
 nav.main{gap:22px}nav.main a,.brand{white-space:nowrap}.fcols>div:nth-child(4){grid-column:span 2}.fcols>div:nth-child(4) a{break-inside:avoid}.fcols>div:nth-child(4){columns:2;column-gap:22px}.fcols>div:nth-child(4) h4{column-span:all}a.nuna.solo{display:none}footer a:focus-visible,.novels a:focus-visible,.ac4:focus-visible{outline-color:#f3c64f}.card .look{padding:11px 0 6px}
-@media(max-width:760px){.fcols>div:nth-child(4) a:nth-of-type(n+7):not(.allg){display:none}.fcols>div:nth-child(4){columns:1}.fcols a{padding:10px 0}a.nuna,details.mnav summary{min-height:44px}}
+@media(max-width:760px){.fcols>div:nth-child(4) a:nth-of-type(n+7):not(.allg){display:none}.fcols>div:nth-child(4){columns:1}.fcols a{padding:10px 0}a.nuna,details.mnav summary{min-height:44px}.agebar .w{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px;padding-bottom:8px}.agebar .ab{min-height:44px;padding:4px;justify-content:center;text-align:center}.agebar .ab img,.agebar .ab small{display:none}.agebar .ab b{font-size:14px}.two>div:first-child>img[width="600"]{display:block;width:58%;margin:0 auto}}
 
 @media(max-width:1000px){nav.main{display:none}details.mnav{display:block}a.nuna.solo{display:inline-flex;margin-left:auto}details.mnav div a.nuna{padding:8px 12px}}
 @media(max-width:480px){.brand{font-size:18px;gap:7px;line-height:1.05;white-space:normal}.brand img{width:40px;height:40px}.hd{gap:8px}details.mnav summary{padding:9px 10px;white-space:nowrap}a.nuna.solo{font-size:14px;padding-right:11px;gap:6px}}

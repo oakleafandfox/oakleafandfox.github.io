@@ -21,7 +21,13 @@
   }
   // The phone menu closes after a choice, so it never covers the section it jumps to.
   var m=document.querySelector('details.mnav');
-  if(m)m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});
+  if(m)m.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;
+    m.open=false;
+    // Same-page links scroll instead of loading the home page again.
+    var t=/index\.html#/.test(a.getAttribute('href'))&&document.getElementById(a.hash.slice(1));
+    if(t){e.preventDefault();history.pushState(null,'',a.hash);t.scrollIntoView()}
+  });
   // Long book list: first 8 on arrival, the rest on request (all stay in the page for search engines).
   var g=document.getElementById('bookgrid'),b=document.getElementById('allbooks');
   // Christmas book leads the list until 25 December.
