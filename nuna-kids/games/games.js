@@ -30,9 +30,18 @@
   function next(){if(!line.length) return talking(false); var now=line.shift(), u=snd(now); if(beat) beat(now); player.src=bank[u]||u; talking(true); var p=player.play(); if(p) p.catch(function(e){if(e.name!=='AbortError'){line=[]; talking(false)}})}
   player.addEventListener('ended',next); player.addEventListener('error',next);
   function say(t){if(muted||document.hidden) return; if(beat) beat(null); line=t.split('|'); next()}
-  function hush(){line=[]; player.pause(); talking(false)}
+  function hush(){quietCheer(); line=[]; player.pause(); talking(false)}
   var ac; function tone(list){if(muted) return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); list.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1; o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.3)})}catch(e){}}
   var good=[523,659,784], pop=[600], soft=[330];
+  // Clapping, children cheering and confetti for every right answer; a longer one when a game is finished. Made by us: tools_src/cheer.py
+  var cheers={}, clapping=null, turnC=0;
+  function loadCheers(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return} ['1','2','3','big'].forEach(function(k){if(cheers[k]) return; cheers[k]=1; fetch('snd/cheer-'+k+'.mp3').then(function(r){if(!r.ok) throw 0; return r.arrayBuffer()}).then(function(b){ac.decodeAudioData(b,function(d){cheers[k]=d},function(){cheers[k]=0})}).catch(function(){cheers[k]=0})})}
+  function quietCheer(){if(clapping){try{clapping.stop()}catch(e){} clapping=null}}
+  function cheer(big){
+    party(big?28:14); quietCheer(); if(muted||document.hidden) return; var d=cheers[big?'big':String(turnC++%3+1)];
+    if(!d||d===1||d===0){tone(big?[523,659,784,1047]:good); return}
+    try{ac.resume(); var g=ac.createGain(), b=ac.createBufferSource(); b.buffer=d; g.gain.value=big?.5:.6; b.connect(g); g.connect(ac.destination); b.start(); clapping=b}catch(e){}
+  }
   function move(n,cls){n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls)}
 
   var bar=h('div','g-bar'), top=h('div','g-say'), ask=h('p','g-ask'), stage=h('div','g-stage'), live=h('p','skip'), onmute=null; live.setAttribute('aria-live','polite'); ask.tabIndex=-1;
@@ -55,18 +64,18 @@
   function small(){if(hear.parentNode!==top){hear.classList.remove('big'); top.insertBefore(hear,ask)}}
   var again=null;
   function startScreen(title,img,levels){
-    screen('start'); ask.textContent=ask.dataset.say=title; load([title]); (root.dataset.game==='colors'?Object.keys(HEX).map(function(c){return 'shark-'+c}):/count|memory|shadow|pattern/.test(root.dataset.game)?AN.map(function(a){return a[0]}):[]).forEach(function(n){new Image().src='img/'+n+'.webp'}); var p=h('div','g-row'), go=function(l){return function(){again=l[3]||l[2]; l[2](); show(true)}}, f=btn('g-face','',go(levels[0])); f.setAttribute('aria-label','Play with Nuna'); f.tabIndex=-1; f.appendChild(pic('nuna-hi.webp')); p.appendChild(f);
+    screen('start'); ask.textContent=ask.dataset.say=title; load([title]); (root.dataset.game==='colors'?Object.keys(HEX).map(function(c){return 'shark-'+c}):/count|memory|shadow|pattern/.test(root.dataset.game)?AN.map(function(a){return a[0]}):[]).forEach(function(n){new Image().src='img/'+n+'.webp'}); var p=h('div','g-row'), go=function(l){return function(){loadCheers(); again=l[3]||l[2]; l[2](); show(true)}}, f=btn('g-face','',go(levels[0])); f.setAttribute('aria-label','Play with Nuna'); f.tabIndex=-1; f.appendChild(pic('nuna-hi.webp')); p.appendChild(f);
     img.forEach(function(i){var b=btn('g-pick','',go(levels[0])); b.setAttribute('aria-label','Play'); b.tabIndex=-1; b.appendChild(i.nodeType?i:pic(i)); p.appendChild(b)}); stage.appendChild(p);
     stage.appendChild(playBtn(go(levels[0]))); if(levels.length<2) return;
     stage.appendChild(h('p','g-small','Grown-ups: pick a level')); var r=h('div','g-row g-levels'); levels.forEach(function(l){var b=btn('g-level','',go(l)); b.appendChild(h('strong','',l[0])); b.appendChild(h('span','',l[1])); r.appendChild(b)}); stage.appendChild(r);
   }
   function sign(p){return '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
   function playBtn(fn,label){var b=btn('g-play g-go','',fn); b.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.800l-12-7.500A1 1 0 007 4.500z"/></svg>'+(label||'Play'); return b}
-  function party(){if(calm) return; var c=h('div','g-party'); for(var i=0;i<28;i++){var s=h('i'); s.style.left=Math.random()*100+'%'; s.style.animationDelay=Math.random()*.8+'s'; s.style.background=['#ff7ab8','#ffd021','#3cb54a','#2f7fe6'][i%4]; c.appendChild(s)} root.appendChild(c); setTimeout(function(){c.remove()},4000)}
+  function party(n){if(calm) return; var c=h('div','g-party'); for(var i=0;i<(n||28);i++){var s=h('i'); s.style.left=Math.random()*100+'%'; s.style.animationDelay=Math.random()*.8+'s'; s.style.background=['#ff7ab8','#ffd021','#3cb54a','#2f7fe6'][i%4]; c.appendChild(s)} root.appendChild(c); setTimeout(function(){c.remove()},4000)}
   function endScreen(t,line,cast,n){ // cast: [picture, what it says]
-    screen('end',1000); look('laugh'); progress(n||5,n||5); prompt(t,t+'|'+line,true); tone([523,659,784,1047]);
+    screen('end',1000); look('laugh'); progress(n||5,n||5); prompt(t,t+'|'+line,true); cheer(true);
     var p=h('div','g-row g-cast'); cast.forEach(function(k){var b=piece('g-pick',function(){move(b,'spin'); tone(pop); say(k[1])}); b.setAttribute('aria-label',k[1]); b.appendChild(k[0].nodeType?k[0]:pic(k[0])); p.appendChild(b)}); stage.appendChild(p);
-    stage.appendChild(h('p','g-next',line)); stage.appendChild(playBtn(function(){(again||start)(); show(true)},'Play again')); show(); party();
+    stage.appendChild(h('p','g-next',line)); stage.appendChild(playBtn(function(){(again||start)(); show(true)},'Play again')); show();
   }
 
   // 1. Find the colour
@@ -88,7 +97,7 @@
       set.forEach(function(c){
         var b=piece('g-pick',function(){
           if(done) return;
-          if(c===want){done=true; look('laugh'); tone(good); prompt("Yes! That's "+want+'!',"Yes! I'm the "+want+' shark! Chomp, chomp!'); row.classList.add('found'); b.classList.add('win'); move(b,'swim'); i++; later(round,3700)}
+          if(c===want){done=true; look('laugh'); cheer(); prompt("Yes! That's "+want+'!',"Yes! I'm the "+want+' shark! Chomp, chomp!'); row.classList.add('found'); b.classList.add('win'); move(b,'swim'); i++; later(round,3700)}
           else{miss++; look('smile'); tone(soft); move(b,'no'); prompt("That's the "+c+" shark. Where's the "+want+' one?',"That's the "+c+" shark.|Where's the "+want+' one?'); ask.dataset.say='Find the '+want+' shark.'; if(miss>1){hint(); row.querySelector('[data-c='+want+']').classList.add('here')}}
         }); b.dataset.c=c; b.setAttribute('aria-label',c+' shark'); b.appendChild(pic('shark-'+c+'.webp')); row.appendChild(b);
       }); show(); help(function(){if(done) return; say('Find the '+want+' shark.'); move(nuna,'yes'); if(idleN>1) move(row.querySelector('[data-c='+want+']'),'yes')});
@@ -117,7 +126,7 @@
         shuffle([n].concat(near)).forEach(function(x){
           var b=piece('g-num',function(){
             if(ok) return;
-            if(x===n){ok=true; look('laugh'); tone(good); b.classList.add('win'); box.classList.remove('hide'); [].forEach.call(box.children,function(d,j){later(function(){move(d,'yes')},j*130)}); prompt('Yes! '+n+' '+name+'!','Yes! '+NUM[n]+' '+name+'!'); i++; later(round,2600+n*60)}
+            if(x===n){ok=true; look('laugh'); cheer(); b.classList.add('win'); box.classList.remove('hide'); [].forEach.call(box.children,function(d,j){later(function(){move(d,'yes')},j*130)}); prompt('Yes! '+n+' '+name+'!','Yes! '+NUM[n]+' '+name+'!'); i++; later(round,2600+n*60)}
             else{miss++; look('smile'); tone(soft); move(b,'no'); box.classList.remove('hide'); prompt("That's "+x+". Let's look again!","That's "+NUM[x]+'.|'+(miss>1?'You counted '+NUM[n]+'. Can you find '+NUM[n]+'?':'Look again. What was the last number you counted?')); ask.dataset.say=(n===1?'How many?':'How many '+a[1]+'?')+' Find the number.'; if(miss>1) pads.querySelector('[data-x="'+n+'"]').classList.add('here')}
           }); b.textContent=x; if(max===3){var p=h('span','g-pips'); for(var q=0;q<x;q++) p.appendChild(h('i')); b.appendChild(p)} b.dataset.x=x; b.setAttribute('aria-label',NUM[x]); pads.appendChild(b);
         });
@@ -135,13 +144,13 @@
     PICS.forEach(function(p){var b=btn('g-thumb','',function(){draw(p); show()}), k=kept[p[0]]; b.setAttribute('aria-label','Color the '+p[1]); var i=pic('draw-'+p[0]+'.png'); if(k&&k.shot) i.src=k.shot; b.appendChild(i); r.appendChild(b)}); stage.appendChild(r);
   }
   function draw(p){
-    screen('draw'); dots.textContent=''; dots.removeAttribute('aria-label'); prompt('Pick a color. Tap the picture!',null,true); document.body.classList.add('g-print');
+    screen('draw'); loadCheers(); dots.textContent=''; dots.removeAttribute('aria-label'); prompt('Pick a color. Tap the picture!',null,true); document.body.classList.add('g-print');
     var c=h('canvas'), x=c.getContext('2d'), tools=h('div','g-row g-tools'), big=h('div','g-row g-tools g-big'), pal=h('div','g-pal'), cur=0, k=kept[p[0]]||(kept[p[0]]={undo:[]}), undo=k.undo, ink, lab, own, cen=[], at=-1, W, H, out;
     c.width=900; c.height=800; c.tabIndex=0; c.setAttribute('role','application'); c.setAttribute('aria-label','Picture of '+(/^i/.test(p[1])?'an ':'a ')+p[1]+'. Tap a part to fill it. With a keyboard, use the arrow keys to move between parts and Enter to fill.');
     var holder=h('div','g-paper'), mark=h('b','g-mark'); mark.hidden=true; holder.appendChild(c); holder.appendChild(mark); stage.appendChild(holder); stage.appendChild(pal); stage.appendChild(big); stage.appendChild(h('p','g-small g-no','Grown-ups')); stage.appendChild(tools);
     PAINT.forEach(function(q,i){var b=btn('g-paint','',function(){cur=i; [].forEach.call(pal.children,function(n,j){n.setAttribute('aria-pressed',j===i)}); say(q[0]); live.textContent=q[0]}); b.style.background=q[1]; b.setAttribute('aria-label',q[0]); b.setAttribute('aria-pressed',i===0); pal.appendChild(b)});
     big.appendChild(piece('g-round',function(){if(undo.length){own=undo.pop(); paint(); tone(soft)}})).innerHTML=sign('<path d="M9 7L4 12l5 5M4 12h10a5 5 0 010 10" transform="translate(0 -3)"/>')+'Undo';
-    big.appendChild(piece('g-play',function(){if(!out) return; look('laugh'); tone([523,659,784,1047]); move(holder,'yes'); prompt('Ta-da! '+(own.some(function(q){return q!=null})?'You colored '+(/^i/.test(p[1])?'an ':'a ')+p[1]+'!':'Now add some color!')); if(own.some(function(q){return q!=null})){if(!big.querySelector('.g-new')) {big.insertBefore(other,big.firstChild); big.appendChild(big.children[1])} party()} show()})).innerHTML=sign('<path d="M4 12.500l5.500 5.500L20 6.500"/>')+'Done!';
+    big.appendChild(piece('g-play',function(){if(!out) return; look('laugh'); if(own.some(function(q){return q!=null})) cheer(true); else tone(good); move(holder,'yes'); prompt('Ta-da! '+(own.some(function(q){return q!=null})?'You colored '+(/^i/.test(p[1])?'an ':'a ')+p[1]+'!':'Now add some color!')); if(own.some(function(q){return q!=null})){if(!big.querySelector('.g-new')) {big.insertBefore(other,big.firstChild); big.appendChild(big.children[1])}} show()})).innerHTML=sign('<path d="M4 12.500l5.500 5.500L20 6.500"/>')+'Done!';
     function fresh(){drawStart(); say(ask.dataset.say); show(); ask.focus({preventScroll:true})}
     var other=btn('g-play g-new','',fresh); other.setAttribute('aria-label','Color another picture'); PICS.filter(function(q){return q!==p}).slice(0,2).forEach(function(q){other.appendChild(pic('draw-'+q[0]+'.png'))}); // appears after Done!
     tools.appendChild(btn('g-round','New picture',fresh));
@@ -180,7 +189,7 @@
       q.set.forEach(function(c){
         var b=piece('g-pick',function(){
           if(done) return;
-          if(c.k===q.want){done=true; look('laugh'); tone(good); prompt(q.yes,q.yesSay||q.yes); row.classList.add('found'); b.classList.add('win'); move(b,q.anim||'swim'); if(q.after) q.after(b); i++; later(round,q.wait||3500)}
+          if(c.k===q.want){done=true; look('laugh'); cheer(); prompt(q.yes,q.yesSay||q.yes); row.classList.add('found'); b.classList.add('win'); move(b,q.anim||'swim'); if(q.after) q.after(b); i++; later(round,q.wait||3500)}
           else{miss++; look('smile'); tone(soft); move(b,'no'); prompt(c.no,c.noSay||c.no); ask.dataset.say=q.say; if(miss>1){row.querySelector('[data-c="'+q.want+'"]').classList.add('here'); if(q.hint) q.hint()}}
         }); b.dataset.c=c.k; b.setAttribute('aria-label',c.label); b.appendChild(c.node); row.appendChild(b);
       });
@@ -190,7 +199,7 @@
   var AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   // letters that sound or look alike never share a round
   function apart(groups){return function(a,b){return !groups.some(function(g){return g.indexOf(a)>-1&&g.indexOf(b)>-1})}}
-  var farUp=apart(['BCDEGPTVZ','AJKH','FSX','MNW','QUWO','IY','OQCGD','VUYWX','PRB','EFL','IJLT','AVHK']), farLow=apart(['BDPQGO','NMHURW','ILJTF','AEOCSG','VWYU','SZ','KX','CEO','BH','RN','ZVX','PQGYJ']);
+  var farUp=apart(['BCDEGPTVZ','AJKH','FSX','MNW','QUWO','IY','OQCGD','VUYWX','PRB','EFL','IJLT','AVHK','KTP']), farLow=apart(['BDPQGO','NMHURW','ILJTF','AEOCSG','VWYU','SZ','KX','KTP','CEO','BH','RN','ZVX','PQGYJ']);
   function others(want,n,ok,from){var r=[]; shuffle(from).forEach(function(x){if(r.length<n&&x!==want&&r.concat(want).every(function(y){return ok(x,y)})) r.push(x)}); return r}
 
   // 4. Pop the letter balloon
@@ -240,7 +249,7 @@
     AZ.forEach(function(l){var b=btn('g-key'+(wrote[l]?' on':''),l,function(){trace(l); show()}); b.setAttribute('aria-label','Trace '+l+(wrote[l]?', done':'')); r.appendChild(b)}); stage.appendChild(r);
   }
   function trace(l){
-    screen('trace'); dots.textContent=''; dots.removeAttribute('aria-label'); load(['You wrote the letter '+l+'!']);
+    screen('trace'); loadCheers(); dots.textContent=''; dots.removeAttribute('aria-label'); load(['You wrote the letter '+l+'!']);
     var ST=STROKES[l].map(dense), at=0, pos=0, over=false, down=null, raf=0, T='Trace the letter '+l+'!', how='Start at the big dot. Follow the line!';
     var svg=el('svg',{viewBox:'-12 -4 124 130',role:'application',tabindex:0,'aria-label':'Letter '+l+'. Follow the line with a finger. With a keyboard, press Enter or an arrow key to draw the next part.'}); svg.setAttribute('class','g-write');
     [10,60,110].forEach(function(y,i){svg.appendChild(el('path',{d:'M-10 '+y+'H110',stroke:'#cfc6e6','stroke-width':1,'stroke-dasharray':i===1?'4 4':'none'}))});
@@ -257,7 +266,7 @@
     }
     function demo(){cancelAnimationFrame(raf); if(calm||over) return; var t0=null,s=ST[at],k0=Math.min(pos+8,s.length-1); ghost.style.display='block'; raf=requestAnimationFrame(function f(t){if(!svg.isConnected) return; if(down||over){ghost.style.display='none'; return} t0=t0||t; var k=Math.min(s.length-1,k0+Math.floor((t-t0)/22)); put(ghost,s[k]); if(k<s.length-1) raf=requestAnimationFrame(f); else later(function(){ghost.style.display='none'},300)})}
     function go(k){pos=k; if(pos>=ST[at].length-2){pos=ST[at].length-1; draw(); at++; pos=0; down=null; tone(pop);
-        if(at>=ST.length){over=true; start.style.display=arrow.style.display=ghost.style.display='none'; wrote[l]=1; look('laugh'); tone([523,659,784,1047]); move(holder,'yes'); prompt('You wrote the letter '+l+'!'); party(); var nx=playBtn(function(){trace(AZ[(AZ.indexOf(l)+1)%26]); show()},'Next'); tools.insertBefore(nx,redo); show(); return}
+        if(at>=ST.length){over=true; start.style.display=arrow.style.display=ghost.style.display='none'; wrote[l]=1; look('laugh'); cheer(true); move(holder,'yes'); prompt('You wrote the letter '+l+'!'); var nx=playBtn(function(){trace(AZ[(AZ.indexOf(l)+1)%26]); show()},'Next'); tools.insertBefore(nx,redo); show(); return}
         draw(); say('Next line!'); demo(); return} draw()}
     function pt(e){var m=svg.getScreenCTM().inverse(); return [e.clientX*m.a+m.e,e.clientY*m.d+m.f]}
     function follow(p){ // the line only grows along the stroke, a little at a time
@@ -309,7 +318,7 @@
         var b=piece('g-flip',function(){
           if(b.classList.contains('got')){move(b,'yes'); say(a[0]+'!'); return} if(open.indexOf(b)>-1) return; if(open.length===2){open.forEach(shut); open=[]}
           flip(b); tone(pop); open.push(b); live.textContent=a[0]; if(open.length<2||open[0].dataset.c!==a[0]){say(a[0]+'!'); if(open.length===2){look('hi'); var two=open; later(function(){if(open===two){two.forEach(shut); open=[]}},1700)} return}
-          open.forEach(function(x){x.classList.add('got'); move(x,'yes')}); open=[]; left--; look('laugh'); tone(good); prompt('Yes! Two '+a[1]+'!','Yes! two '+a[1]+'!'); if(!left){i++; later(round,2800)} else later(function(){if(left&&!open.length){ask.textContent=ask.dataset.say=s; look('hi')}},2400);
+          open.forEach(function(x){x.classList.add('got'); move(x,'yes')}); open=[]; left--; look('laugh'); cheer(); prompt('Yes! Two '+a[1]+'!','Yes! two '+a[1]+'!'); if(!left){i++; later(round,2800)} else later(function(){if(left&&!open.length){ask.textContent=ask.dataset.say=s; look('hi')}},2400);
         }); b.dataset.n=k+1; b.dataset.c=a[0]; var f=h('span','g-front'); f.appendChild(pic(a[0]+'.webp')); b.appendChild(h('span','g-back')); b.appendChild(f); shut(b); grid.appendChild(b);
       }); stage.appendChild(grid); show();
       if(boards[0]===2){[].forEach.call(grid.children,flip); later(function(){[].forEach.call(grid.children,shut)},2400)} // the youngest get a look first
