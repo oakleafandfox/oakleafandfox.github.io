@@ -4,18 +4,23 @@
   if(pond){
     var cs=['yellow','red','blue','pink','green'],k=0,busy=false,done=false,au=null;
     var say=function(f){try{if(au)au.pause();au=new Audio(S+f+'.mp3');au.play().catch(function(){})}catch(e){}};
+    // Clapping and "Hooray!" for a right answer (web audio, so it stays softer than Nuna's voice on phones too).
+    var ac=null,ch={},n=0;
+    var load=function(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+      ['1','2','3','big'].forEach(function(k){if(ch[k])return;ch[k]=1;fetch(S+'cheer-'+k+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){ac.decodeAudioData(b,function(d){ch[k]=d})}).catch(function(){ch[k]=0})})};
+    var cheer=function(big){var d=ch[big?'big':n++%3+1];if(!d||d===1)return;var g=ac.createGain(),q=ac.createBufferSource();q.buffer=d;g.gain.value=big?.6:.55;q.connect(g);g.connect(ac.destination);q.start()};
     var line=function(){return 'find-the-'+cs[k]+'-shark'};
     document.getElementById('hear').addEventListener('click',function(){say(done?'can-you-find-the-sharks':line())});
     pond.querySelectorAll('.shark').forEach(function(b){b.addEventListener('click',function(){
-      if(busy)return;
+      load();if(busy)return;
       if(done){done=false;k=0;ask.textContent='Find the yellow shark!';say(line());return}
       var c=b.dataset.c,ok=c===cs[k],cl=ok?'yes':'no';
       b.classList.remove('yes','no');void b.offsetWidth;b.classList.add(cl);
       if(!ok){ask.textContent='That\'s the '+c+' shark. Find the '+cs[k]+' one!';say('thats-the-'+c+'-shark');return}
-      busy=true;ask.textContent='Yes! I\'m the '+c+' shark!';say('yes-im-the-'+c+'-shark-chomp-chomp');
+      busy=true;ask.textContent='Yes! I\'m the '+c+' shark!';say('yes-im-the-'+c+'-shark-chomp-chomp');cheer();
       setTimeout(function(){b.classList.remove('yes');busy=false;k++;
         if(k<cs.length){ask.textContent='Find the '+cs[k]+' shark!';say(line())}
-        else{done=true;ask.innerHTML='You found them all! <a href="nuna-kids/games/">Play more games</a>'}
+        else{done=true;cheer(true);ask.innerHTML='You found them all! <a href="nuna-kids/games/">Play more games</a>'}
       },3300);
     })});
   }
