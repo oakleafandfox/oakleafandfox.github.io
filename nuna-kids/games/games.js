@@ -23,14 +23,14 @@
   }
   function piece(cls,fn){var b=h('button',cls); b.type='button'; tapOn(b,fn); b.addEventListener('drop',fn); return b}
   // Voice: recorded lines in snd/, one file per line, so it sounds the same on every device. Lines joined with | play one after the other.
-  var beat=null, player=new Audio(), line=[], bank={}; player.preload='auto';
+  var beat=null, settle=null, player=new Audio(), line=[], bank={}; player.preload='auto';
   function snd(t){return 'snd/'+t.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp3'}
   function load(list){list.forEach(function(t){var u=snd(t); if(bank[u]) return; bank[u]=u; fetch(u).then(function(r){if(!r.ok) throw 0; return r.blob()}).then(function(b){bank[u]=URL.createObjectURL(b)}).catch(function(){delete bank[u]})})}
   function talking(on){hear.classList.toggle('on',on); nuna.classList.toggle('on',on)}
-  function next(){if(!line.length) return talking(false); var now=line.shift(), u=snd(now); if(beat) beat(now); player.src=bank[u]||u; talking(true); var p=player.play(); if(p) p.catch(function(e){if(e.name!=='AbortError'){line=[]; talking(false)}})}
+  function next(){if(!line.length) return talking(false); var now=line.shift(), u=snd(now); if(beat) beat(now); player.src=bank[u]||u; talking(true); var p=player.play(); if(p) p.catch(function(e){if(e.name!=='AbortError'){line=[]; talking(false); if(settle) settle()}})}
   player.addEventListener('ended',next); player.addEventListener('error',next);
   function say(t){if(muted||document.hidden) return; if(beat) beat(null); line=t.split('|'); next()}
-  function hush(){quietCheer(); line=[]; player.pause(); talking(false)}
+  function hush(){quietCheer(); line=[]; player.pause(); talking(false); if(settle) settle()}
   var ac; function tone(list){if(muted) return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); list.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1; o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.3)})}catch(e){}}
   var good=[523,659,784], pop=[600], soft=[330];
   // Clapping, children cheering and confetti for every right answer; a longer one when a game is finished. Made by us: tools_src/cheer.py
@@ -52,7 +52,7 @@
   function icon(path,label,fn){var b=btn('g-icon','',fn); b.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>'; b.setAttribute('aria-label',label); b.title=label; return b}
   var tune='<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15" r="2.5" fill="currentColor"/>', horn='<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>', ON=horn+'<path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>', OFF=tune+'<path d="M3 3l18 18"/>';
   function setMute(m){muted=m; if(m) hush(); mute.querySelector('svg').innerHTML=m?OFF:tune; mute.setAttribute('aria-label',m?'Turn sound on':'Turn sound off'); mute.title=m?'Turn sound on':'Turn sound off'; if(onmute) onmute()}
-  var mute=icon(tune,'Turn sound off',function(){setMute(!muted)}), home=icon('<path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/>','Back to the start',function(){hush(); start(); if(/draw|trace/.test(root.dataset.game)) say(ask.dataset.say); ask.focus({preventScroll:true})});
+  var mute=icon(tune,'Turn sound off',function(){setMute(!muted)}), home=icon('<path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/>','Back to the start',function(){hush(); start(); if(/draw|trace|lower|digits|letter/.test(root.dataset.game)) say(ask.dataset.say); ask.focus({preventScroll:true})});
   var hear=icon(ON,'Hear it',function(){move(hear,'yes'); again1()}); hear.className='g-hear'; top.appendChild(hear); top.appendChild(ask);
   var dots=h('span','g-dots'); dots.setAttribute('role','img');
   [nuna,dots,home,mute].forEach(function(n){bar.appendChild(n)}); root.textContent=''; [bar,top,stage,live].forEach(function(n){root.appendChild(n)});
@@ -60,7 +60,7 @@
   function prompt(t,s,fresh){ask.textContent=t; ask.dataset.say=s||t; if(fresh) ask.focus({preventScroll:true}); else live.textContent=t; say(s||t)}
   function show(top){var t=root.getBoundingClientRect(); if(top||t.top<0||t.bottom>innerHeight) root.scrollIntoView({block:'start',behavior:'instant'})}
   function progress(i,n){dots.textContent=''; dots.setAttribute('aria-label',i<n?'Round '+(i+1)+' of '+n:'All '+n+' rounds done'); for(var k=0;k<n;k++) dots.appendChild(h('i',k<i?'on':''))}
-  function screen(name,wait){clearAll(); onmute=beat=null; help(null); [].forEach.call(root.querySelectorAll('.g-party'),function(n){n.remove()}); stage.style.minHeight=stage.offsetHeight+'px'; clearTimeout(holdT); holdT=setTimeout(function(){stage.style.minHeight=''},1100); quiet=Date.now()+1100; small(); stage.textContent=''; stage.className='g-stage g-'+name; root.dataset.at=name; bar.hidden=name==='start'||name==='choose'; openAt=Date.now()+(wait||400); look('hi')}
+  function screen(name,wait){clearAll(); onmute=beat=settle=null; help(null); [].forEach.call(root.querySelectorAll('.g-party'),function(n){n.remove()}); stage.style.minHeight=stage.offsetHeight+'px'; clearTimeout(holdT); holdT=setTimeout(function(){stage.style.minHeight=''},1100); quiet=Date.now()+1100; small(); stage.textContent=''; stage.className='g-stage g-'+name; root.dataset.at=name; bar.hidden=name==='start'||name==='choose'; openAt=Date.now()+(wait||400); look('hi')}
   function small(){if(hear.parentNode!==top){hear.classList.remove('big'); top.insertBefore(hear,ask)}}
   var again=null;
   function startScreen(title,img,levels){
@@ -200,6 +200,7 @@
   // letters that sound or look alike never share a round
   function apart(groups){return function(a,b){return !groups.some(function(g){return g.indexOf(a)>-1&&g.indexOf(b)>-1})}}
   var farUp=apart(['BCDEGPTVZ','AJKH','FSX','MNW','QUWO','IY','OQCGD','VUYWX','PRB','EFL','IJLT','AVHK','KTP']), farLow=apart(['BDPQGO','NMHURW','ILJTF','AEOCSG','VWYU','SZ','KX','KTP','CEO','BH','RN','ZVX','PQGYJ']);
+  var farNum=apart([['6','9'],['1','7'],['1','10'],['3','8'],['2','5']]);
   function others(want,n,ok,from){var r=[]; shuffle(from).forEach(function(x){if(r.length<n&&x!==want&&r.concat(want).every(function(y){return ok(x,y)})) r.push(x)}); return r}
 
   // 4. Pop the letter balloon
@@ -216,6 +217,21 @@
       return {text:see?s:'Listen! Which letter?',say:s,want:w,top:slot,hint:hint,yes:'Yes! '+w+'!',anim:'pop',wait:2800,after:function(b){b.appendChild(h('span','g-burst',w))},lines:['Yes! '+w+'!',"Where's "+w+'?'].concat(set.map(function(x){return "That's "+x+'.'}),five[i+1]?['Pop the letter '+five[i+1]+'!']:[]),
         set:set.map(function(x,k){return {k:x,label:'Letter '+x,node:balloon(x,c+k),no:"That's "+x+(easy?". Where's "+w+'?':'. Listen again!'),noSay:"That's "+x+".|Where's "+w+'?'}})};
     },function(){endScreen('You popped all the letters!','What letter does your name start with?',five.map(function(x,k){return [balloon(x,k),'Yes! '+x+'!']}))});
+  }
+
+  // 4b. Pop the number balloon. The dots show how many the number means.
+  function dotsOf(n){var p=h('span','g-pips'); for(var q=0;q<n;q++) p.appendChild(h('i')); return p}
+  function numStart(){startScreen('Can you pop the numbers?',[balloon('1',0),balloon('2',1),balloon('3',3)],[['1 to 5','Ages 3 to 4',function(){pops(5,true)}],['1 to 10','Ages 4 to 5',function(){pops(10,true)}],['Just listen','1 to 10, ages 4 to 5',function(){setMute(false); pops(10,false)},function(){pops(10,false)}]])}
+  function pops(max,easy){
+    var from=NUM.slice(1,max+1).map(function(_,k){return String(k+1)}), five=max===5?shuffle(from):shuffle(from.slice(0,5)).slice(0,2).concat(shuffle(from.slice(5)).slice(0,3));
+    quiz('abc',function(i){
+      var w=five[i], n=(easy?[2,2,3,3,3]:[3,3,4,4,4])[i], set=shuffle([w].concat(others(w,n-1,farNum,from))), slot=h('div','g-hint g-many'), c=Math.floor(Math.random()*5), see=easy||muted, s='Pop the number '+NUM[w]+'!';
+      function hint(){if(slot.querySelector('.g-show')) return; small(); slot.textContent=''; slot.appendChild(h('span','g-show',w)); slot.appendChild(dotsOf(+w))}
+      onmute=function(){if(muted){hint(); if(ask.textContent.indexOf('Listen')===0) ask.textContent='Pop the number '+w+'!'}};
+      if(see) hint(); else{slot.appendChild(hear); hear.classList.add('big')}
+      return {text:see?'Pop the number '+w+'!':'Listen! Which number?',say:s,want:w,top:slot,hint:hint,yes:'Yes! '+w+'!',yesSay:'Yes! '+NUM[w]+'!',anim:'pop',wait:2800,after:function(b){b.appendChild(h('span','g-burst',w)); hint()},lines:['Yes! '+NUM[w]+'!',"Where's "+NUM[w]+'?'].concat(set.map(function(x){return "That's "+NUM[x]+'.'}),five[i+1]?['Pop the number '+NUM[five[i+1]]+'!']:[]),
+        set:set.map(function(x,k){return {k:x,label:'Number '+x,node:balloon(x,c+k),no:"That's "+x+(easy?". Where's "+w+'?':'. Listen again!'),noSay:"That's "+NUM[x]+".|Where's "+NUM[w]+'?'}})};
+    },function(){endScreen('You popped all the numbers!','Can you jump three times?',five.map(function(x,k){return [balloon(x,k),'Yes! '+NUM[x]+'!']}))});
   }
 
   // 5. Big letter, little letter
@@ -241,42 +257,65 @@
     N:[[[17,10],[17,110]],[[17,10],[83,110],[83,10]]], O:[OO], P:[D1,BP], Q:[OO,[[60,82],[90,114]]], R:[D1,BP,[[46,60],[84,110]]], S:[arc(50,35,29,25,-25,-270).concat(arc(50,85,33,25,-90,155).slice(1))], T:[[[50,10],[50,110]],[[14,10],[86,10]]],
     U:[[[18,10]].concat(arc(50,77,32,33,180,0),[[82,10]])], V:[[[14,10],[50,110],[86,10]]], W:[[[6,10],[28,110],[50,34],[72,110],[94,10]]], X:[[[17,10],[83,110]],[[83,10],[17,110]]], Y:[[[14,10],[50,60]],[[86,10],[50,60]],[[50,60],[50,110]]], Z:[[[18,10],[82,10],[18,110],[82,110]]]};
   var wrote={};
+    var oval=arc(25,85,23,25,-30,-390), hump=[[4,81]].concat(arc(25,81,21,21,-180,0),[[46,110]]), stem=[[4,60],[4,110]], tall=[[4,10],[4,110]], belly=arc(27,85,23,25,-180,180);
+  var LOW={a:[52,oval,[[48,60],[48,110]]],b:[54,tall,belly],c:[48,arc(26,85,24,25,-42,-318)],d:[52,oval,[[48,10],[48,110]]],e:[52,[[4,85]].concat(arc(26,85,22,25,0,-315))],f:[44,arc(34,27,16,17,-20,-180).concat([[18,110]]),[[4,60],[34,60]]],
+    g:[52,oval,[[48,60]].concat(arc(27,130,21,18,0,150))],h:[50,tall,hump],i:[8,stem,[[4,42],[4,42.1]]],j:[28,[[24,60]].concat(arc(8,130,16,18,0,130)),[[24,42],[24,42.1]]],k:[46,tall,[[42,60],[4,90]],[[17,80],[44,110]]],l:[8,tall],
+    m:[76,stem,[[4,77]].concat(arc(21,77,17,17,-180,0),[[38,110]]),[[38,77]].concat(arc(55,77,17,17,-180,0),[[72,110]])],n:[50,stem,hump],o:[52,arc(26,85,24,25,-90,-450)],p:[54,[[4,60],[4,148]],belly],q:[52,oval,[[48,60],[48,148]]],r:[40,stem,[[4,80]].concat(arc(23,80,19,20,-180,-40))],
+    s:[42,arc(22,72.5,16,12.5,-25,-270).concat(arc(22,97.5,18,12.5,-90,155).slice(1))],t:[38,[[19,25],[19,110]],[[4,60],[34,60]]],u:[50,[[4,60]].concat(arc(25,88,21,22,180,0),[[46,60]]),[[46,60],[46,110]]],v:[48,[[4,60],[24,110],[44,60]]],w:[68,[[4,60],[19,110],[34,64],[49,110],[64,60]]],
+    x:[46,[[4,60],[42,110]],[[42,60],[4,110]]],y:[48,[[4,60],[24,110]],[[44,60],[9,148]]],z:[46,[[4,60],[42,60],[4,110],[42,110]]],'-':[34,[[4,80],[30,80]]],"'":[8,[[4,10],[4,28]]],' ':[34]};
+
+  var SMALL={}, WORDS='zero one two three four five six seven eight nine ten'.split(' '); AZ.forEach(function(l){var g=LOW[l.toLowerCase()], dx=50-g[0]/2; SMALL[l]=g.slice(1).map(function(s){return s.map(function(q){return [q[0]+dx,q[1]]})})});
+  var DIGIT={0:[arc(50,60,31,50,-90,-450)],1:[[[50,10],[50,110]]],2:[arc(50,38,30,28,-165,30).concat([[20,110],[82,110]])],3:[arc(48,35,27,25,-160,90).concat(arc(48,85,30,25,-90,155).slice(1))],4:[[[34,10],[26,74],[84,74]],[[66,10],[66,110]]],5:[[[26,10]].concat(arc(48,80,30,30,-135,150)),[[26,10],[78,10]]],
+    6:[arc(64,80,42,70,-90,-180).concat(arc(50,80,28,30,180,-180).slice(1))],7:[[[20,10],[80,10],[40,110]]],8:[arc(50,34,24,24,-30,-270).concat(arc(50,84,28,26,-90,270).slice(1),arc(50,34,24,24,90,-30).slice(1))],9:[arc(48,38,26,28,-30,-360).concat([[70,110]])],10:[[[14,10],[14,110]],arc(68,60,27,50,-90,-450)]};
+  // three games, one way to play: capitals, little letters, numbers. say() uses the word, the screen shows the sign
+  var WRITE={trace:{keys:AZ,s:STROKES,pick:'Pick a letter to trace.',all:'ABC',key:function(l){return l},one:function(l){return 'the letter '+l}},
+    lower:{keys:AZ,s:SMALL,pick:'Pick a little letter to trace.',all:'abc',key:function(l){return l.toLowerCase()},one:function(l,v){return 'little '+(v?l:l.toLowerCase())}},
+    digits:{keys:Object.keys(DIGIT),s:DIGIT,pick:'Pick a number to trace.',all:'123',key:function(l){return l},one:function(l,v){return 'the number '+(v?WORDS[l]:l)}}}, WR=WRITE[root.dataset.game]||WRITE.trace;
   function dense(s){var r=[s[0]]; for(var i=1;i<s.length;i++){var a=s[i-1],b=s[i],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2)); for(var k=1;k<=n;k++) r.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])} return r}
   function path(p){return 'M'+p.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')}
   function el(tag,o){var n=document.createElementNS('http://www.w3.org/2000/svg',tag); for(var k in o) n.setAttribute(k,o[k]); return n}
   function traceStart(){
-    screen('choose'); var s='Pick a letter to trace.'; ask.textContent=ask.dataset.say=s; load([s,'Start at the big dot. Follow the line!','Next line!']); var r=h('div','g-letters');
-    AZ.forEach(function(l){var b=btn('g-key'+(wrote[l]?' on':''),l,function(){trace(l); show()}); b.setAttribute('aria-label','Trace '+l+(wrote[l]?', done':'')); r.appendChild(b)}); stage.appendChild(r);
+    screen('choose'); var s=WR.pick; ask.textContent=ask.dataset.say=s; load([s,'Start at the big dot. Follow the line!','Next line!'].concat(WR.s===SMALL?['Now add the dot!']:[])); var r=h('div','g-letters'+(WR.keys.length<20?' few':''));
+    WR.keys.forEach(function(l){var b=btn('g-key'+(wrote[WR.key(l)]?' on':''),WR.key(l),function(){trace(l); show()}); b.setAttribute('aria-label','Trace '+WR.one(l)+(wrote[WR.key(l)]?', done':'')); r.appendChild(b)}); stage.appendChild(r);
+  }
+  // One letter page: big and small to trace, pictures to tap. Big leads to small, small leads back here.
+  var ONE=root.dataset.letter;
+  function letterStart(){
+    screen('letter'); dots.setAttribute('aria-hidden','true'); dots.textContent=''; dots.removeAttribute('aria-label'); var P=JSON.parse(root.dataset.words), s='This is the letter '+ONE+'!'; ask.textContent=ask.dataset.say=s; load([s,'Tap a picture!','Trace the letter '+ONE+'!','Trace little '+ONE+'!','Start at the big dot. Follow the line!','Next line!'].concat(P.map(function(p){return p[2]})));
+    var r=h('div','g-pairkeys'); [['trace',ONE],['lower',ONE.toLowerCase()]].forEach(function(k){var b=btn('g-key'+(wrote[k[1]]?' on':''),'',function(){WR=WRITE[k[0]]; trace(ONE); show()}); b.appendChild(h('strong','',k[1])); b.appendChild(h('span','','Trace')); b.setAttribute('aria-label','Trace '+WRITE[k[0]].one(ONE)+(wrote[k[1]]?', done':'')); r.appendChild(b)}); stage.appendChild(r);
+    var w=h('div','g-words w'+P.length); P.forEach(function(p){var b=btn('g-word','',function(){move(b,'yes'); look('laugh'); say(p[2]); if(muted) live.textContent=p[2]}), c=h('span'), at=p[3]?p[1].length-1:0; b.appendChild(pic('w-'+p[0]+'.webp')); c.appendChild(document.createTextNode(p[1].slice(0,at))); c.appendChild(h('b','',p[1].charAt(at))); c.appendChild(document.createTextNode(p[1].slice(at+1))); b.appendChild(c); w.appendChild(b)}); stage.appendChild(w); help(function(){say('Tap a picture!')});
   }
   function trace(l){
-    screen('trace'); loadCheers(); dots.textContent=''; dots.removeAttribute('aria-label'); load(['You wrote the letter '+l+'!']);
-    var ST=STROKES[l].map(dense), at=0, pos=0, over=false, down=null, raf=0, T='Trace the letter '+l+'!', how='Start at the big dot. Follow the line!';
-    var svg=el('svg',{viewBox:'-12 -4 124 130',role:'application',tabindex:0,'aria-label':'Letter '+l+'. Follow the line with a finger. With a keyboard, press Enter or an arrow key to draw the next part.'}); svg.setAttribute('class','g-write');
+    screen('trace'); loadCheers(); dots.textContent=''; dots.removeAttribute('aria-label'); var won='You wrote '+(WR.s===DIGIT?l:WR.one(l))+'!', sayWon='You wrote '+WR.one(l,1)+'!'; if(l==='0'&&WR.s===DIGIT) won+=' Zero means none!'; var num10=WR.s===DIGIT?+l:0, count=WORDS.slice(1,num10+1).map(function(w){return w+'!'}); if(WR.s===DIGIT&&!num10) count=['Zero means none!']; load([sayWon].concat(count));
+    var ST=WR.s[l].map(dense), at=0, pos=0, over=false, down=null, raf=0, T='Trace '+WR.one(l)+'!', TS='Trace '+WR.one(l,1)+'!', low=WR.s===SMALL&&/[GJPQY]/.test(l), how='Start at the big dot. Follow the line!', tap='Now add the dot!';
+    var svg=el('svg',{viewBox:low?'-12 30 124 130':'-12 -4 124 130',role:'application',tabindex:0,'aria-label':cap(WR.one(l))+'. Follow the line with a finger. With a keyboard, press Enter or an arrow key to draw the next part.'}); svg.setAttribute('class','g-write');
     [10,60,110].forEach(function(y,i){svg.appendChild(el('path',{d:'M-10 '+y+'H110',stroke:'#cfc6e6','stroke-width':1,'stroke-dasharray':i===1?'4 4':'none'}))});
     ST.forEach(function(s){svg.appendChild(el('path',{d:path(s),class:'g-rail'}))});
     ST.forEach(function(s){svg.appendChild(el('path',{d:path(s),class:'g-dash'}))});
     var ink=ST.map(function(){var p=el('path',{class:'g-ink'}); svg.appendChild(p); return p}), arrow=el('path',{d:'M-5 -5L3 0L-5 5',class:'g-arrow'}), start=el('g',{class:'g-dot'}), num=el('text',{'text-anchor':'middle',y:4}), ghost=el('circle',{r:6,class:'g-ghost'});
     start.appendChild(el('circle',{r:9})); start.appendChild(num); svg.appendChild(arrow); svg.appendChild(start); svg.appendChild(ghost);
     var holder=h('div','g-paper g-sheet'); holder.appendChild(svg); stage.appendChild(holder); var tools=h('div','g-row g-tools g-big'); stage.appendChild(tools);
-    var redo=btn('g-round','',function(){trace(l); show()}); redo.innerHTML=sign('<path d="M5 12a7 7 0 107-7H7M10 1.500L6.500 5L10 8.500"/>')+'Again'; var all=btn('g-round','ABC',function(){hush(); traceStart(); say(ask.dataset.say); show()}); all.setAttribute('aria-label','Pick another letter'); tools.appendChild(redo); tools.appendChild(all);
+    var redo=btn('g-round','',function(){trace(l); show()}); redo.innerHTML=sign('<path d="M5 12a7 7 0 107-7H7M10 1.500L6.500 5L10 8.500"/>')+'Again'; var all=btn('g-round',ONE?ONE+ONE.toLowerCase():WR.all,function(){hush(); ONE?letterStart():traceStart(); ask.focus({preventScroll:true}); say(ask.dataset.say); show()}); all.setAttribute('aria-label',ONE?'Back to the pictures':'Pick another one'); tools.appendChild(redo); tools.appendChild(all);
     function put(n,q,a){n.setAttribute('transform','translate('+q[0]+' '+q[1]+')'+(a==null?'':' rotate('+a+')'))}
     function draw(){
       if(pos) ink[at].setAttribute('d',path(ST[at].slice(0,pos+1))); if(over) return; var s=ST[at], q=s[pos], z=s[Math.min(pos+7,s.length-1)], y=s[Math.min(pos+9,s.length-1)], x=s[Math.min(pos+5,s.length-1)];
       put(start,q); num.textContent=pos?'':at+1; var left=s.length-pos>10; arrow.style.display=left?'':'none'; put(arrow,s[Math.min(pos+8,s.length-1)],Math.atan2(y[1]-x[1],y[0]-x[0])*180/Math.PI);
     }
     function demo(){cancelAnimationFrame(raf); if(calm||over) return; var t0=null,s=ST[at],k0=Math.min(pos+8,s.length-1); ghost.style.display='block'; raf=requestAnimationFrame(function f(t){if(!svg.isConnected) return; if(down||over){ghost.style.display='none'; return} t0=t0||t; var k=Math.min(s.length-1,k0+Math.floor((t-t0)/22)); put(ghost,s[k]); if(k<s.length-1) raf=requestAnimationFrame(f); else later(function(){ghost.style.display='none'},300)})}
-    function go(k){pos=k; if(pos>=ST[at].length-2){pos=ST[at].length-1; draw(); at++; pos=0; down=null; tone(pop);
-        if(at>=ST.length){over=true; start.style.display=arrow.style.display=ghost.style.display='none'; wrote[l]=1; look('laugh'); cheer(true); move(holder,'yes'); prompt('You wrote the letter '+l+'!'); var nx=playBtn(function(){trace(AZ[(AZ.indexOf(l)+1)%26]); show()},'Next'); tools.insertBefore(nx,redo); show(); return}
-        draw(); say('Next line!'); demo(); return} draw()}
+    function go(k){pos=k; if(pos>=ST[at].length-5){pos=ST[at].length-1; draw(); at++; pos=0; down=null; tone(pop);
+        if(at>=ST.length){over=true; start.style.display=arrow.style.display=ghost.style.display='none'; wrote[WR.key(l)]=1; look('laugh'); cheer(true); move(holder,'yes'); 
+          if(num10){var fr=h('div','g-friends'), lit=function(on){[].forEach.call(fr.children,function(x){x.classList.toggle('on',on)})}; for(var i=0;i<num10;i++) fr.appendChild(pic('duck.webp')); stage.insertBefore(fr,tools); stage.classList.add('won'); fr.setAttribute('role','img'); fr.setAttribute('aria-label',num10+(num10>1?' ducks':' duck')); beat=function(t){if(t==null) return lit(false); var j=count.indexOf(t); if(j>-1){fr.children[j].classList.add('on'); move(fr.children[j],'yes')}}; settle=function(){lit(true)}; if(muted) lit(true)} // sound stopped: every duck shows, so the number is still right
+          prompt(won,[sayWon].concat(count).join('|')); var K=WR.keys, nx=playBtn(function(){if(ONE&&WR===WRITE.trace){WR=WRITE.lower; trace(l)} else if(ONE){hush(); letterStart(); ask.focus({preventScroll:true}); say(ask.dataset.say)} else trace(K[(K.indexOf(l)+1)%K.length]); show()},'Next'); tools.insertBefore(nx,redo); show(); return}
+        draw(); if(ST[at].length<4) prompt(tap,tap); else {live.textContent='Next line!'; say('Next line!')} demo(); return} draw()}
     function pt(e){var m=svg.getScreenCTM().inverse(); return [e.clientX*m.a+m.e,e.clientY*m.d+m.f]}
     function follow(p){ // the line only grows along the stroke, a little at a time
       var s=ST[at], best=-1, bd=15; for(var k=pos;k<Math.min(s.length,pos+13);k++){var d=Math.hypot(s[k][0]-p[0],s[k][1]-p[1]); if(d<bd-.01){bd=d; best=k}} if(best>pos) go(best);
     }
-    svg.addEventListener('pointerdown',function(e){if(over||down!=null||Date.now()<openAt) return; var p=pt(e); e.preventDefault(); if(!ST[at].slice(0,pos+4).some(function(q){return Math.hypot(p[0]-q[0],p[1]-q[1])<26})){move(start.firstChild,'beat'); demo(); return} down=e.pointerId; last=p; try{svg.setPointerCapture(e.pointerId)}catch(x){} ghost.style.display='none'});
+    svg.addEventListener('pointerdown',function(e){if(over||down!=null||Date.now()<openAt) return; var p=pt(e); e.preventDefault(); if(!ST[at].slice(0,pos+4).some(function(q){return Math.hypot(p[0]-q[0],p[1]-q[1])<26})){move(start.firstChild,'beat'); demo(); return} down=e.pointerId; last=p; try{svg.setPointerCapture(e.pointerId)}catch(x){} ghost.style.display='none'; if(ST[at].length<4) go(1)}); // the dot on i and j is one tap
     var last; svg.addEventListener('pointermove',function(e){if(e.pointerId!==down||over) return; var p=pt(e), n=Math.max(1,Math.ceil(Math.hypot(p[0]-last[0],p[1]-last[1])/6)), a=at; for(var i=1;i<=n&&at===a&&!over;i++) follow([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]); last=p; rest()});
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){svg.addEventListener(n,function(e){if(e.pointerId===down) down=null})});
     svg.addEventListener('keydown',function(e){if(over||!/Enter| |Arrow/.test(e.key)) return; e.preventDefault(); go(Math.min(ST[at].length-1,pos+Math.ceil(ST[at].length/4)))});
-    draw(); prompt(T,T+'|'+how,true); later(demo,1500); help(function(){if(over) return; say(how); demo()});
+    draw(); prompt(T,TS+'|'+how,true); later(demo,1500); help(function(){if(over) return; say(ST[at].length<4?tap:how); demo()});
   }
 
   // 7. Every shape has a spot. Drag it, or just tap the spot.
@@ -350,7 +389,7 @@
     },function(){endScreen('You finished every pattern!','Now you make one! Clap, stomp, clap, stomp!',shuffle(end).slice(0,5).map(function(x){return [x+'.webp',x+'!']}))});
   }
 
-  function start(){({colors:colorsStart,count:countStart,draw:drawStart,abc:abcStart,match:matchStart,trace:traceStart,shapes:shapesStart,memory:memoryStart,shadow:shadowStart,pattern:patternStart})[root.dataset.game]()}
+  function start(){({colors:colorsStart,count:countStart,draw:drawStart,abc:abcStart,match:matchStart,trace:traceStart,lower:traceStart,digits:traceStart,letter:letterStart,num:numStart,shapes:shapesStart,memory:memoryStart,shadow:shadowStart,pattern:patternStart})[root.dataset.game]()}
   var turnT; addEventListener('resize',function(){clearTimeout(turnT); turnT=setTimeout(function(){if(innerWidth!==turnW){turnW=innerWidth; if(!bar.hidden) show()}},250)}); var turnW=innerWidth;
   addEventListener('pagehide',hush); document.addEventListener('visibilitychange',function(){if(document.hidden) hush(); else rest()}); start();
 })();
